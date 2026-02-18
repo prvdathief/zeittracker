@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Zeittracker</title>
+</head>
+<body>
+
+<h1>Wo ist meine Zeit geblieben?</h1>
+
+<label>Kategorie:</label>
+<select id="category">
+  <option>Arbeit</option>
+  <option>Social Media</option>
+  <option>Lernen</option>
+  <option>Freizeit</option>
+  <option>Schlaf</option>
+</select>
+
+<br><br>
+
+<label>Minuten:</label>
+<input type="number" id="minutes">
+
+<br><br>
+
+<button onclick="addTime()">Zeit hinzufügen</button>
+
+<h2>Übersicht</h2>
+<div id="report"></div>
+
+<script>
+let data = {
+  "Arbeit": 0,
+  "Social Media": 0,
+  "Lernen": 0,
+  "Freizeit": 0,
+  "Schlaf": 0
+};
+
+function addTime() {
+  let category = document.getElementById("category").value;
+  let minutes = Number(document.getElementById("minutes").value);
+
+  if (!minutes) {
+    alert("Bitte Minuten eingeben");
+    return;
+  }
+
+  data[category] += minutes;
+  updateReport();
+}
+
+function updateReport() {
+  let text = "";
+  for (let category in data) {
+    text += category + ": " + data[category] + " Minuten<br>";
+  }
+  document.getElementById("report").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
